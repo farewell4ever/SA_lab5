@@ -1,0 +1,249 @@
+{
+  "info": {
+    "_postman_id": "af8d6612-2d32-48d9-a60b-b0990ffdc2f2",
+    "name": "ЛР5 Лузянин — Проверка Mock",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Проверка сохранённых Examples облачного Postman Mock. x-mock-response-code выбирает демонстрационный ответ; бизнес-валидация не исполняется."
+  },
+  "item": [
+    {
+      "name": "01 GET список",
+      "request": {
+        "method": "GET",
+        "url": "https://13b7e335-16e2-4689-bb1c-d7c59679e937.mock.pstmn.io/api/v1/tasks",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-mock-response-code",
+            "value": "200"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer demo-luzyanin"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON response\", () => pm.response.to.be.json);",
+              "pm.test(\"Пагинация\", () => { const r=pm.response.json(); pm.expect(r.items).to.be.an(\"array\"); [\"total\",\"limit\",\"offset\"].forEach(k => pm.expect(r).to.have.property(k)); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 GET по id",
+      "request": {
+        "method": "GET",
+        "url": "https://13b7e335-16e2-4689-bb1c-d7c59679e937.mock.pstmn.io/api/v1/tasks/1",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-mock-response-code",
+            "value": "200"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer demo-luzyanin"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON response\", () => pm.response.to.be.json);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 POST создание",
+      "request": {
+        "method": "POST",
+        "url": "https://13b7e335-16e2-4689-bb1c-d7c59679e937.mock.pstmn.io/api/v1/tasks",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-mock-response-code",
+            "value": "201"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer demo-luzyanin"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"project_id\": 1,\n  \"initiator_id\": 1,\n  \"title\": \"Исправить экспорт клиентов в Excel\",\n  \"priority_id\": 4,\n  \"description\": \"При выгрузке более 1000 записей файл формируется пустым\",\n  \"deadline\": null\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"JSON response\", () => pm.response.to.be.json);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 POST ошибка валидации",
+      "request": {
+        "method": "POST",
+        "url": "https://13b7e335-16e2-4689-bb1c-d7c59679e937.mock.pstmn.io/api/v1/tasks",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-mock-response-code",
+            "value": "422"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer demo-luzyanin"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"project_id\": 1,\n  \"initiator_id\": 1,\n  \"title\": \"\",\n  \"priority_id\": 4,\n  \"description\": \"При выгрузке более 1000 записей файл формируется пустым\",\n  \"deadline\": null\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
+              "pm.test(\"JSON response\", () => pm.response.to.be.json);",
+              "pm.test(\"Ошибка title\", () => pm.expect(pm.response.json().error.details[0].field).to.eql(\"title\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 PATCH изменение",
+      "request": {
+        "method": "PATCH",
+        "url": "https://13b7e335-16e2-4689-bb1c-d7c59679e937.mock.pstmn.io/api/v1/tasks/1",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-mock-response-code",
+            "value": "200"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer demo-luzyanin"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Исправить и проверить экспорт клиентов\",\n  \"status_id\": 2\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON response\", () => pm.response.to.be.json);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 GET справочник",
+      "request": {
+        "method": "GET",
+        "url": "https://13b7e335-16e2-4689-bb1c-d7c59679e937.mock.pstmn.io/api/v1/priorities",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-mock-response-code",
+            "value": "200"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer demo-luzyanin"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON response\", () => pm.response.to.be.json);"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

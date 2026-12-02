@@ -1,0 +1,2692 @@
+{
+  "info": {
+    "_postman_id": "cf9b444b-7a4a-46c0-9526-6a889f17e228",
+    "name": "ЛР5 Лузянин З. С. — Планировщик задач",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Вариант 4; OpenAPI в приложении. Учебные Examples, не результаты работы сервера."
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{apiToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://13b7e335-16e2-4689-bb1c-d7c59679e937.mock.pstmn.io/api/v1"
+    },
+    {
+      "key": "apiToken",
+      "value": "demo-luzyanin"
+    },
+    {
+      "key": "taskId",
+      "value": "1"
+    },
+    {
+      "key": "projectId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET /roles — Список ролей",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/roles",
+        "description": "Список ролей"
+      },
+      "response": [
+        {
+          "id": "2a0a9e8a-1c30-44b9-beee-54e8cc483a42",
+          "name": "200 Успешный ответ",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/roles",
+            "description": "Список ролей"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"items\": [\n    {\n      \"id\": 1,\n      \"code\": \"project_manager\",\n      \"name\": \"Руководитель проекта\"\n    },\n    {\n      \"id\": 2,\n      \"code\": \"project_office\",\n      \"name\": \"Сотрудник проектного офиса\"\n    }\n  ],\n  \"total\": 2,\n  \"limit\": 20,\n  \"offset\": 0\n}"
+        },
+        {
+          "id": "00ce3526-7f96-44c3-9ae6-36bc67e16791",
+          "name": "400 Некорректный запрос",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/roles",
+            "description": "Список ролей"
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"bad_request\",\n    \"message\": \"Некорректные параметры или JSON\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "6a6aabe3-f557-4432-913c-ac6e49236aca",
+          "name": "401 Требуется Bearer Token",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/roles",
+            "description": "Список ролей"
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"Bearer Token отсутствует или недействителен\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "78a7103c-b78f-4d56-a56c-5dfb0062f3d0",
+          "name": "403 Недостаточно прав",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/roles",
+            "description": "Список ролей"
+          },
+          "status": "Forbidden",
+          "code": 403,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"forbidden\",\n    \"message\": \"Недостаточно прав\",\n    \"details\": []\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "GET /users — Список сотрудников",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/users",
+        "description": "Список сотрудников"
+      },
+      "response": [
+        {
+          "id": "768ed231-7963-4681-8625-f530c4cb285c",
+          "name": "200 Успешный ответ",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/users",
+            "description": "Список сотрудников"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"items\": [\n    {\n      \"id\": 1,\n      \"code\": \"emp001\",\n      \"name\": \"Лузянин З. С.\",\n      \"email\": \"luzyanin@example.com\",\n      \"role\": {\n        \"id\": 1,\n        \"code\": \"project_manager\",\n        \"name\": \"Руководитель проекта\"\n      }\n    },\n    {\n      \"id\": 2,\n      \"code\": \"emp002\",\n      \"name\": \"Сотрудник проектного офиса\",\n      \"email\": \"office@example.com\",\n      \"role\": {\n        \"id\": 2,\n        \"code\": \"project_office\",\n        \"name\": \"Сотрудник проектного офиса\"\n      }\n    }\n  ],\n  \"total\": 2,\n  \"limit\": 20,\n  \"offset\": 0\n}"
+        },
+        {
+          "id": "890db62f-eb17-49bd-a861-a61d3dc06bf3",
+          "name": "400 Некорректный запрос",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/users",
+            "description": "Список сотрудников"
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"bad_request\",\n    \"message\": \"Некорректные параметры или JSON\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "f5d84f58-9c14-4212-9ade-c07d01c6853c",
+          "name": "401 Требуется Bearer Token",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/users",
+            "description": "Список сотрудников"
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"Bearer Token отсутствует или недействителен\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "8a297a4a-cc70-4fef-9aa6-011aa5abe84e",
+          "name": "403 Недостаточно прав",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/users",
+            "description": "Список сотрудников"
+          },
+          "status": "Forbidden",
+          "code": 403,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"forbidden\",\n    \"message\": \"Недостаточно прав\",\n    \"details\": []\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "GET /projects — Список проектов",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/projects",
+        "description": "Список проектов"
+      },
+      "response": [
+        {
+          "id": "07d5c2a5-8316-4ad1-b7cd-25b2810df9d5",
+          "name": "200 Успешный ответ",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/projects",
+            "description": "Список проектов"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"items\": [\n    {\n      \"id\": 1,\n      \"code\": \"crm\",\n      \"name\": \"CRM\",\n      \"description\": null,\n      \"status\": {\n        \"id\": 5,\n        \"code\": \"active\",\n        \"name\": \"Активный\",\n        \"entity_type\": \"project\"\n      }\n    },\n    {\n      \"id\": 2,\n      \"code\": \"mobile\",\n      \"name\": \"Мобильное приложение\",\n      \"description\": null,\n      \"status\": {\n        \"id\": 5,\n        \"code\": \"active\",\n        \"name\": \"Активный\",\n        \"entity_type\": \"project\"\n      }\n    },\n    {\n      \"id\": 3,\n      \"code\": \"site\",\n      \"name\": \"Сайт\",\n      \"description\": null,\n      \"status\": {\n        \"id\": 5,\n        \"code\": \"active\",\n        \"name\": \"Активный\",\n        \"entity_type\": \"project\"\n      }\n    },\n    {\n      \"id\": 4,\n      \"code\": \"other\",\n      \"name\": \"Другое\",\n      \"description\": null,\n      \"status\": {\n        \"id\": 5,\n        \"code\": \"active\",\n        \"name\": \"Активный\",\n        \"entity_type\": \"project\"\n      }\n    }\n  ],\n  \"total\": 4,\n  \"limit\": 20,\n  \"offset\": 0\n}"
+        },
+        {
+          "id": "15dbb197-cdbf-4c44-ad41-8b2498403eee",
+          "name": "400 Некорректный запрос",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/projects",
+            "description": "Список проектов"
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"bad_request\",\n    \"message\": \"Некорректные параметры или JSON\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "6e5bd669-e271-4447-a14f-ccd9c3bf70ef",
+          "name": "401 Требуется Bearer Token",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/projects",
+            "description": "Список проектов"
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"Bearer Token отсутствует или недействителен\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "4f0812f0-f56e-4219-82a7-ed723b9493ba",
+          "name": "403 Недостаточно прав",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/projects",
+            "description": "Список проектов"
+          },
+          "status": "Forbidden",
+          "code": 403,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"forbidden\",\n    \"message\": \"Недостаточно прав\",\n    \"details\": []\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "GET /priorities — Список приоритетов",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/priorities",
+        "description": "Список приоритетов"
+      },
+      "response": [
+        {
+          "id": "6fdd9774-f299-4790-8e20-709cf2050439",
+          "name": "200 Успешный ответ",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/priorities",
+            "description": "Список приоритетов"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"items\": [\n    {\n      \"id\": 1,\n      \"code\": \"critical\",\n      \"name\": \"Критический\",\n      \"term\": \"Сделать сегодня\"\n    },\n    {\n      \"id\": 2,\n      \"code\": \"high\",\n      \"name\": \"Высокий\",\n      \"term\": \"До конца недели\"\n    },\n    {\n      \"id\": 3,\n      \"code\": \"medium\",\n      \"name\": \"Средний\",\n      \"term\": \"В рамках спринта\"\n    },\n    {\n      \"id\": 4,\n      \"code\": \"low\",\n      \"name\": \"Низкий\",\n      \"term\": \"Когда будет время\"\n    }\n  ],\n  \"total\": 4,\n  \"limit\": 20,\n  \"offset\": 0\n}"
+        },
+        {
+          "id": "f926fa06-c49f-494e-80da-7b679664b357",
+          "name": "400 Некорректный запрос",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/priorities",
+            "description": "Список приоритетов"
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"bad_request\",\n    \"message\": \"Некорректные параметры или JSON\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "f91fdbc9-7c11-4890-ba76-459cc0c13c29",
+          "name": "401 Требуется Bearer Token",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/priorities",
+            "description": "Список приоритетов"
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"Bearer Token отсутствует или недействителен\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "a7fc1959-ec44-4bbe-bcfe-a0607a74bf4d",
+          "name": "403 Недостаточно прав",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/priorities",
+            "description": "Список приоритетов"
+          },
+          "status": "Forbidden",
+          "code": 403,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"forbidden\",\n    \"message\": \"Недостаточно прав\",\n    \"details\": []\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "GET /statuses — Список статусов",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/statuses",
+        "description": "Список статусов"
+      },
+      "response": [
+        {
+          "id": "31db6c98-feab-49dc-8822-f75d67c9d059",
+          "name": "200 Успешный ответ",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/statuses",
+            "description": "Список статусов"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"items\": [\n    {\n      \"id\": 1,\n      \"code\": \"new\",\n      \"name\": \"Новая\",\n      \"entity_type\": \"task\"\n    },\n    {\n      \"id\": 2,\n      \"code\": \"in_progress\",\n      \"name\": \"В работе\",\n      \"entity_type\": \"task\"\n    },\n    {\n      \"id\": 3,\n      \"code\": \"done\",\n      \"name\": \"Выполнена\",\n      \"entity_type\": \"task\"\n    },\n    {\n      \"id\": 4,\n      \"code\": \"cancelled\",\n      \"name\": \"Отменена\",\n      \"entity_type\": \"task\"\n    },\n    {\n      \"id\": 5,\n      \"code\": \"active\",\n      \"name\": \"Активный\",\n      \"entity_type\": \"project\"\n    },\n    {\n      \"id\": 6,\n      \"code\": \"closed\",\n      \"name\": \"Закрыт\",\n      \"entity_type\": \"project\"\n    }\n  ],\n  \"total\": 6,\n  \"limit\": 20,\n  \"offset\": 0\n}"
+        },
+        {
+          "id": "8c732a52-2ac7-45d9-ad59-94bc45b45420",
+          "name": "400 Некорректный запрос",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/statuses",
+            "description": "Список статусов"
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"bad_request\",\n    \"message\": \"Некорректные параметры или JSON\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "a0755c9c-ff8c-46a0-a96b-7d514971178c",
+          "name": "401 Требуется Bearer Token",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/statuses",
+            "description": "Список статусов"
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"Bearer Token отсутствует или недействителен\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "25ac0a83-dc93-4c8a-b002-378a4f09e14f",
+          "name": "403 Недостаточно прав",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/statuses",
+            "description": "Список статусов"
+          },
+          "status": "Forbidden",
+          "code": 403,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"forbidden\",\n    \"message\": \"Недостаточно прав\",\n    \"details\": []\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "GET /projects/{projectId} — Проект по идентификатору",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/projects/{{projectId}}",
+        "description": "Проект по идентификатору"
+      },
+      "response": [
+        {
+          "id": "8a7731ce-c37a-45a3-8eb1-38bd5417098e",
+          "name": "200 Успешный ответ",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/projects/{{projectId}}",
+            "description": "Проект по идентификатору"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 1,\n  \"code\": \"crm\",\n  \"name\": \"CRM\",\n  \"description\": null,\n  \"status\": {\n    \"id\": 5,\n    \"code\": \"active\",\n    \"name\": \"Активный\",\n    \"entity_type\": \"project\"\n  }\n}"
+        },
+        {
+          "id": "a53d1e58-8515-43e6-9deb-aec7f652aef9",
+          "name": "400 Некорректный запрос",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/projects/{{projectId}}",
+            "description": "Проект по идентификатору"
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"bad_request\",\n    \"message\": \"Некорректные параметры или JSON\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "1146d0bd-3464-47a3-89a2-a06cf2c462de",
+          "name": "401 Требуется Bearer Token",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/projects/{{projectId}}",
+            "description": "Проект по идентификатору"
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"Bearer Token отсутствует или недействителен\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "6d9a4dc4-e2c1-4cb2-b9c1-aaa6d4d1d390",
+          "name": "403 Недостаточно прав",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/projects/{{projectId}}",
+            "description": "Проект по идентификатору"
+          },
+          "status": "Forbidden",
+          "code": 403,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"forbidden\",\n    \"message\": \"Недостаточно прав\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "429af670-4f1d-44f8-ae77-f905fbf98be5",
+          "name": "404 Ресурс не найден",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/projects/{{projectId}}",
+            "description": "Проект по идентификатору"
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"not_found\",\n    \"message\": \"Ресурс не найден\",\n    \"details\": []\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "GET /tasks — Список задач",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/tasks",
+        "description": "Фильтры объединяются по И. total — число записей после фильтрации до пагинации. Стабильная сортировка по выбранному полю и id; null deadline в конце. Неизвестный параметр — 400."
+      },
+      "response": [
+        {
+          "id": "586c8c6e-664d-4561-ba86-1f0903342900",
+          "name": "200 Успешный ответ",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks",
+            "description": "Фильтры объединяются по И. total — число записей после фильтрации до пагинации. Стабильная сортировка по выбранному полю и id; null deadline в конце. Неизвестный параметр — 400."
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"items\": [\n    {\n      \"id\": 1,\n      \"project\": {\n        \"id\": 1,\n        \"code\": \"crm\",\n        \"name\": \"CRM\",\n        \"description\": null,\n        \"status\": {\n          \"id\": 5,\n          \"code\": \"active\",\n          \"name\": \"Активный\",\n          \"entity_type\": \"project\"\n        }\n      },\n      \"other_project_name\": null,\n      \"initiator\": {\n        \"id\": 1,\n        \"code\": \"emp001\",\n        \"name\": \"Лузянин З. С.\",\n        \"email\": \"luzyanin@example.com\",\n        \"role\": {\n          \"id\": 1,\n          \"code\": \"project_manager\",\n          \"name\": \"Руководитель проекта\"\n        }\n      },\n      \"title\": \"Исправить экспорт клиентов в Excel\",\n      \"description\": \"При выгрузке более 1000 записей файл формируется пустым\",\n      \"priority\": {\n        \"id\": 4,\n        \"code\": \"low\",\n        \"name\": \"Низкий\",\n        \"term\": \"Когда будет время\"\n      },\n      \"deadline\": null,\n      \"status\": {\n        \"id\": 1,\n        \"code\": \"new\",\n        \"name\": \"Новая\",\n        \"entity_type\": \"task\"\n      },\n      \"created_at\": \"2026-12-02T10:00:00Z\",\n      \"updated_at\": \"2026-12-02T10:00:00Z\"\n    }\n  ],\n  \"total\": 1,\n  \"limit\": 20,\n  \"offset\": 0\n}"
+        },
+        {
+          "id": "c176a0fd-0d42-40c4-8082-eae773394f9e",
+          "name": "400 Некорректный запрос",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks",
+            "description": "Фильтры объединяются по И. total — число записей после фильтрации до пагинации. Стабильная сортировка по выбранному полю и id; null deadline в конце. Неизвестный параметр — 400."
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"bad_request\",\n    \"message\": \"Некорректные параметры или JSON\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "79fc0a99-0f11-4d44-821e-013c95437d6c",
+          "name": "401 Требуется Bearer Token",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks",
+            "description": "Фильтры объединяются по И. total — число записей после фильтрации до пагинации. Стабильная сортировка по выбранному полю и id; null deadline в конце. Неизвестный параметр — 400."
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"Bearer Token отсутствует или недействителен\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "e353b7fd-a7a5-4566-ac15-721cd2843a0c",
+          "name": "403 Недостаточно прав",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks",
+            "description": "Фильтры объединяются по И. total — число записей после фильтрации до пагинации. Стабильная сортировка по выбранному полю и id; null deadline в конце. Неизвестный параметр — 400."
+          },
+          "status": "Forbidden",
+          "code": 403,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"forbidden\",\n    \"message\": \"Недостаточно прав\",\n    \"details\": []\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "POST /tasks — Создание задачи",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/tasks",
+        "description": "Роль project_manager; initiator_id совпадает с субъектом токена. Проект активен; project_id=4 требует непустое other_project_name, иначе оно отсутствует или null. Для title удаляются пробелы по краям; название уникально среди new/in_progress в проекте без учёта регистра. status_id=1 назначается сервером. Ссылки и поля валидируются (422), закрытый проект и дубликат — 409. deadline: не раньше серверной даты Asia/Novosibirsk, critical — сегодня, high — до воскресенья включительно. Уведомление task_created создаётся асинхронно; успешный POST не доказывает доставку письма.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"project_id\": 1,\n  \"initiator_id\": 1,\n  \"title\": \"Исправить экспорт клиентов в Excel\",\n  \"priority_id\": 4,\n  \"description\": \"При выгрузке более 1000 записей файл формируется пустым\",\n  \"deadline\": null\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [
+        {
+          "id": "aa2da8c4-7d0f-4849-b035-5c6078e08803",
+          "name": "201 Задача создана",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks",
+            "description": "Роль project_manager; initiator_id совпадает с субъектом токена. Проект активен; project_id=4 требует непустое other_project_name, иначе оно отсутствует или null. Для title удаляются пробелы по краям; название уникально среди new/in_progress в проекте без учёта регистра. status_id=1 назначается сервером. Ссылки и поля валидируются (422), закрытый проект и дубликат — 409. deadline: не раньше серверной даты Asia/Novosibirsk, critical — сегодня, high — до воскресенья включительно. Уведомление task_created создаётся асинхронно; успешный POST не доказывает доставку письма.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"project_id\": 1,\n  \"initiator_id\": 1,\n  \"title\": \"Исправить экспорт клиентов в Excel\",\n  \"priority_id\": 4,\n  \"description\": \"При выгрузке более 1000 записей файл формируется пустым\",\n  \"deadline\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Location",
+              "value": "/api/v1/tasks/1"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 1,\n  \"project\": {\n    \"id\": 1,\n    \"code\": \"crm\",\n    \"name\": \"CRM\",\n    \"description\": null,\n    \"status\": {\n      \"id\": 5,\n      \"code\": \"active\",\n      \"name\": \"Активный\",\n      \"entity_type\": \"project\"\n    }\n  },\n  \"other_project_name\": null,\n  \"initiator\": {\n    \"id\": 1,\n    \"code\": \"emp001\",\n    \"name\": \"Лузянин З. С.\",\n    \"email\": \"luzyanin@example.com\",\n    \"role\": {\n      \"id\": 1,\n      \"code\": \"project_manager\",\n      \"name\": \"Руководитель проекта\"\n    }\n  },\n  \"title\": \"Исправить экспорт клиентов в Excel\",\n  \"description\": \"При выгрузке более 1000 записей файл формируется пустым\",\n  \"priority\": {\n    \"id\": 4,\n    \"code\": \"low\",\n    \"name\": \"Низкий\",\n    \"term\": \"Когда будет время\"\n  },\n  \"deadline\": null,\n  \"status\": {\n    \"id\": 1,\n    \"code\": \"new\",\n    \"name\": \"Новая\",\n    \"entity_type\": \"task\"\n  },\n  \"created_at\": \"2026-12-02T10:00:00Z\",\n  \"updated_at\": \"2026-12-02T10:00:00Z\"\n}"
+        },
+        {
+          "id": "b8ead86a-e4ec-4b7e-b19b-1c48bbe9904b",
+          "name": "400 Некорректный запрос",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks",
+            "description": "Роль project_manager; initiator_id совпадает с субъектом токена. Проект активен; project_id=4 требует непустое other_project_name, иначе оно отсутствует или null. Для title удаляются пробелы по краям; название уникально среди new/in_progress в проекте без учёта регистра. status_id=1 назначается сервером. Ссылки и поля валидируются (422), закрытый проект и дубликат — 409. deadline: не раньше серверной даты Asia/Novosibirsk, critical — сегодня, high — до воскресенья включительно. Уведомление task_created создаётся асинхронно; успешный POST не доказывает доставку письма.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"project_id\": 1,\n  \"initiator_id\": 1,\n  \"title\": \"Исправить экспорт клиентов в Excel\",\n  \"priority_id\": 4,\n  \"description\": \"При выгрузке более 1000 записей файл формируется пустым\",\n  \"deadline\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"bad_request\",\n    \"message\": \"Некорректные параметры или JSON\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "9a9d8d16-384f-44f5-9b59-36ae4d80aa1d",
+          "name": "401 Требуется Bearer Token",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks",
+            "description": "Роль project_manager; initiator_id совпадает с субъектом токена. Проект активен; project_id=4 требует непустое other_project_name, иначе оно отсутствует или null. Для title удаляются пробелы по краям; название уникально среди new/in_progress в проекте без учёта регистра. status_id=1 назначается сервером. Ссылки и поля валидируются (422), закрытый проект и дубликат — 409. deadline: не раньше серверной даты Asia/Novosibirsk, critical — сегодня, high — до воскресенья включительно. Уведомление task_created создаётся асинхронно; успешный POST не доказывает доставку письма.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"project_id\": 1,\n  \"initiator_id\": 1,\n  \"title\": \"Исправить экспорт клиентов в Excel\",\n  \"priority_id\": 4,\n  \"description\": \"При выгрузке более 1000 записей файл формируется пустым\",\n  \"deadline\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"Bearer Token отсутствует или недействителен\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "5ded7bac-60df-4283-8ed6-ce9458bec74e",
+          "name": "403 Недостаточно прав",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks",
+            "description": "Роль project_manager; initiator_id совпадает с субъектом токена. Проект активен; project_id=4 требует непустое other_project_name, иначе оно отсутствует или null. Для title удаляются пробелы по краям; название уникально среди new/in_progress в проекте без учёта регистра. status_id=1 назначается сервером. Ссылки и поля валидируются (422), закрытый проект и дубликат — 409. deadline: не раньше серверной даты Asia/Novosibirsk, critical — сегодня, high — до воскресенья включительно. Уведомление task_created создаётся асинхронно; успешный POST не доказывает доставку письма.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"project_id\": 1,\n  \"initiator_id\": 1,\n  \"title\": \"Исправить экспорт клиентов в Excel\",\n  \"priority_id\": 4,\n  \"description\": \"При выгрузке более 1000 записей файл формируется пустым\",\n  \"deadline\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Forbidden",
+          "code": 403,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"forbidden\",\n    \"message\": \"Недостаточно прав\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "d2fd8789-5ae5-4c13-95b7-ffd38ff3f31f",
+          "name": "409 Конфликт бизнес-правил",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks",
+            "description": "Роль project_manager; initiator_id совпадает с субъектом токена. Проект активен; project_id=4 требует непустое other_project_name, иначе оно отсутствует или null. Для title удаляются пробелы по краям; название уникально среди new/in_progress в проекте без учёта регистра. status_id=1 назначается сервером. Ссылки и поля валидируются (422), закрытый проект и дубликат — 409. deadline: не раньше серверной даты Asia/Novosibirsk, critical — сегодня, high — до воскресенья включительно. Уведомление task_created создаётся асинхронно; успешный POST не доказывает доставку письма.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"project_id\": 1,\n  \"initiator_id\": 1,\n  \"title\": \"Исправить экспорт клиентов в Excel\",\n  \"priority_id\": 4,\n  \"description\": \"При выгрузке более 1000 записей файл формируется пустым\",\n  \"deadline\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Conflict",
+          "code": 409,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"conflict\",\n    \"message\": \"Операция нарушает бизнес-правило\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "9bada0c6-a916-47f8-83a6-26390d7e327e",
+          "name": "415 Ожидается application/json",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks",
+            "description": "Роль project_manager; initiator_id совпадает с субъектом токена. Проект активен; project_id=4 требует непустое other_project_name, иначе оно отсутствует или null. Для title удаляются пробелы по краям; название уникально среди new/in_progress в проекте без учёта регистра. status_id=1 назначается сервером. Ссылки и поля валидируются (422), закрытый проект и дубликат — 409. deadline: не раньше серверной даты Asia/Novosibirsk, critical — сегодня, high — до воскресенья включительно. Уведомление task_created создаётся асинхронно; успешный POST не доказывает доставку письма.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"project_id\": 1,\n  \"initiator_id\": 1,\n  \"title\": \"Исправить экспорт клиентов в Excel\",\n  \"priority_id\": 4,\n  \"description\": \"При выгрузке более 1000 записей файл формируется пустым\",\n  \"deadline\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unsupported Media Type",
+          "code": 415,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"unsupported_media_type\",\n    \"message\": \"Неверный Content-Type\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "3b9765a1-34d5-431c-9250-24801bd70d35",
+          "name": "422 Ошибка валидации",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks",
+            "description": "Роль project_manager; initiator_id совпадает с субъектом токена. Проект активен; project_id=4 требует непустое other_project_name, иначе оно отсутствует или null. Для title удаляются пробелы по краям; название уникально среди new/in_progress в проекте без учёта регистра. status_id=1 назначается сервером. Ссылки и поля валидируются (422), закрытый проект и дубликат — 409. deadline: не раньше серверной даты Asia/Novosibirsk, critical — сегодня, high — до воскресенья включительно. Уведомление task_created создаётся асинхронно; успешный POST не доказывает доставку письма.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"project_id\": 1,\n  \"initiator_id\": 1,\n  \"title\": \"\",\n  \"priority_id\": 4,\n  \"description\": \"При выгрузке более 1000 записей файл формируется пустым\",\n  \"deadline\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unprocessable Entity",
+          "code": 422,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"validation_error\",\n    \"message\": \"Название обязательно и не должно быть пустым\",\n    \"details\": [\n      {\n        \"field\": \"title\",\n        \"message\": \"Название обязательно и не должно быть пустым\"\n      }\n    ]\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "GET /tasks/{taskId} — Задача по идентификатору",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/tasks/{{taskId}}",
+        "description": "Задача по идентификатору"
+      },
+      "response": [
+        {
+          "id": "97dc8bbb-d9ee-4267-b746-d1ce6fc47245",
+          "name": "200 Успешный ответ",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks/{{taskId}}",
+            "description": "Задача по идентификатору"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 1,\n  \"project\": {\n    \"id\": 1,\n    \"code\": \"crm\",\n    \"name\": \"CRM\",\n    \"description\": null,\n    \"status\": {\n      \"id\": 5,\n      \"code\": \"active\",\n      \"name\": \"Активный\",\n      \"entity_type\": \"project\"\n    }\n  },\n  \"other_project_name\": null,\n  \"initiator\": {\n    \"id\": 1,\n    \"code\": \"emp001\",\n    \"name\": \"Лузянин З. С.\",\n    \"email\": \"luzyanin@example.com\",\n    \"role\": {\n      \"id\": 1,\n      \"code\": \"project_manager\",\n      \"name\": \"Руководитель проекта\"\n    }\n  },\n  \"title\": \"Исправить экспорт клиентов в Excel\",\n  \"description\": \"При выгрузке более 1000 записей файл формируется пустым\",\n  \"priority\": {\n    \"id\": 4,\n    \"code\": \"low\",\n    \"name\": \"Низкий\",\n    \"term\": \"Когда будет время\"\n  },\n  \"deadline\": null,\n  \"status\": {\n    \"id\": 1,\n    \"code\": \"new\",\n    \"name\": \"Новая\",\n    \"entity_type\": \"task\"\n  },\n  \"created_at\": \"2026-12-02T10:00:00Z\",\n  \"updated_at\": \"2026-12-02T10:00:00Z\"\n}"
+        },
+        {
+          "id": "97f198d9-a832-48a2-95cf-361f02e76b75",
+          "name": "400 Некорректный запрос",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks/{{taskId}}",
+            "description": "Задача по идентификатору"
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"bad_request\",\n    \"message\": \"Некорректные параметры или JSON\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "311be76a-6814-4f2d-815d-c70f60c49f54",
+          "name": "401 Требуется Bearer Token",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks/{{taskId}}",
+            "description": "Задача по идентификатору"
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"Bearer Token отсутствует или недействителен\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "8de2c330-8e8f-4a17-bcdc-fe9871f6de92",
+          "name": "403 Недостаточно прав",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks/{{taskId}}",
+            "description": "Задача по идентификатору"
+          },
+          "status": "Forbidden",
+          "code": 403,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"forbidden\",\n    \"message\": \"Недостаточно прав\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "057b8af9-d6c7-4f01-b544-3141de038751",
+          "name": "404 Ресурс не найден",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks/{{taskId}}",
+            "description": "Задача по идентификатору"
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"not_found\",\n    \"message\": \"Ресурс не найден\",\n    \"details\": []\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "PATCH /tasks/{taskId} — Частичное изменение задачи",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/tasks/{{taskId}}",
+        "description": "Руководитель проекта редактирует свою задачу; project_office меняет status_id. new -> in_progress/cancelled; in_progress -> done/cancelled; тот же статус допустим без нового уведомления. Конечную задачу изменять нельзя (409). Проверки ссылок, проекта, дедлайна и уникальности как в POST выполняются для итогового состояния; пустой PATCH — 422. При выборе other проверяется итоговое other_project_name. Смена статуса требует роли project_office; смешанное изменение требует всех соответствующих прав.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Исправить и проверить экспорт клиентов\",\n  \"status_id\": 2\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [
+        {
+          "id": "e96d9b25-b19d-416b-958b-d0ff1ff2454f",
+          "name": "200 Успешный ответ",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks/{{taskId}}",
+            "description": "Руководитель проекта редактирует свою задачу; project_office меняет status_id. new -> in_progress/cancelled; in_progress -> done/cancelled; тот же статус допустим без нового уведомления. Конечную задачу изменять нельзя (409). Проверки ссылок, проекта, дедлайна и уникальности как в POST выполняются для итогового состояния; пустой PATCH — 422. При выборе other проверяется итоговое other_project_name. Смена статуса требует роли project_office; смешанное изменение требует всех соответствующих прав.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Исправить и проверить экспорт клиентов\",\n  \"status_id\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 1,\n  \"project\": {\n    \"id\": 1,\n    \"code\": \"crm\",\n    \"name\": \"CRM\",\n    \"description\": null,\n    \"status\": {\n      \"id\": 5,\n      \"code\": \"active\",\n      \"name\": \"Активный\",\n      \"entity_type\": \"project\"\n    }\n  },\n  \"other_project_name\": null,\n  \"initiator\": {\n    \"id\": 1,\n    \"code\": \"emp001\",\n    \"name\": \"Лузянин З. С.\",\n    \"email\": \"luzyanin@example.com\",\n    \"role\": {\n      \"id\": 1,\n      \"code\": \"project_manager\",\n      \"name\": \"Руководитель проекта\"\n    }\n  },\n  \"title\": \"Исправить и проверить экспорт клиентов\",\n  \"description\": \"При выгрузке более 1000 записей файл формируется пустым\",\n  \"priority\": {\n    \"id\": 4,\n    \"code\": \"low\",\n    \"name\": \"Низкий\",\n    \"term\": \"Когда будет время\"\n  },\n  \"deadline\": null,\n  \"status\": {\n    \"id\": 2,\n    \"code\": \"in_progress\",\n    \"name\": \"В работе\",\n    \"entity_type\": \"task\"\n  },\n  \"created_at\": \"2026-12-02T10:00:00Z\",\n  \"updated_at\": \"2026-12-02T10:05:00Z\"\n}"
+        },
+        {
+          "id": "83a1e812-7ecf-49b4-a94c-aa44898ee88f",
+          "name": "400 Некорректный запрос",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks/{{taskId}}",
+            "description": "Руководитель проекта редактирует свою задачу; project_office меняет status_id. new -> in_progress/cancelled; in_progress -> done/cancelled; тот же статус допустим без нового уведомления. Конечную задачу изменять нельзя (409). Проверки ссылок, проекта, дедлайна и уникальности как в POST выполняются для итогового состояния; пустой PATCH — 422. При выборе other проверяется итоговое other_project_name. Смена статуса требует роли project_office; смешанное изменение требует всех соответствующих прав.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Исправить и проверить экспорт клиентов\",\n  \"status_id\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"bad_request\",\n    \"message\": \"Некорректные параметры или JSON\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "3acfd263-ced0-4ad0-aa19-48831f3da67b",
+          "name": "401 Требуется Bearer Token",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks/{{taskId}}",
+            "description": "Руководитель проекта редактирует свою задачу; project_office меняет status_id. new -> in_progress/cancelled; in_progress -> done/cancelled; тот же статус допустим без нового уведомления. Конечную задачу изменять нельзя (409). Проверки ссылок, проекта, дедлайна и уникальности как в POST выполняются для итогового состояния; пустой PATCH — 422. При выборе other проверяется итоговое other_project_name. Смена статуса требует роли project_office; смешанное изменение требует всех соответствующих прав.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Исправить и проверить экспорт клиентов\",\n  \"status_id\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"Bearer Token отсутствует или недействителен\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "2fceab6f-7160-4037-9974-75c009c13aa5",
+          "name": "403 Недостаточно прав",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks/{{taskId}}",
+            "description": "Руководитель проекта редактирует свою задачу; project_office меняет status_id. new -> in_progress/cancelled; in_progress -> done/cancelled; тот же статус допустим без нового уведомления. Конечную задачу изменять нельзя (409). Проверки ссылок, проекта, дедлайна и уникальности как в POST выполняются для итогового состояния; пустой PATCH — 422. При выборе other проверяется итоговое other_project_name. Смена статуса требует роли project_office; смешанное изменение требует всех соответствующих прав.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Исправить и проверить экспорт клиентов\",\n  \"status_id\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Forbidden",
+          "code": 403,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"forbidden\",\n    \"message\": \"Недостаточно прав\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "7b38e91f-6433-4830-8aa5-706d5ddc14e4",
+          "name": "404 Ресурс не найден",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks/{{taskId}}",
+            "description": "Руководитель проекта редактирует свою задачу; project_office меняет status_id. new -> in_progress/cancelled; in_progress -> done/cancelled; тот же статус допустим без нового уведомления. Конечную задачу изменять нельзя (409). Проверки ссылок, проекта, дедлайна и уникальности как в POST выполняются для итогового состояния; пустой PATCH — 422. При выборе other проверяется итоговое other_project_name. Смена статуса требует роли project_office; смешанное изменение требует всех соответствующих прав.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Исправить и проверить экспорт клиентов\",\n  \"status_id\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"not_found\",\n    \"message\": \"Ресурс не найден\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "bcbf7f0b-de7c-40c0-96f4-38cd50a6741a",
+          "name": "409 Конфликт бизнес-правил",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks/{{taskId}}",
+            "description": "Руководитель проекта редактирует свою задачу; project_office меняет status_id. new -> in_progress/cancelled; in_progress -> done/cancelled; тот же статус допустим без нового уведомления. Конечную задачу изменять нельзя (409). Проверки ссылок, проекта, дедлайна и уникальности как в POST выполняются для итогового состояния; пустой PATCH — 422. При выборе other проверяется итоговое other_project_name. Смена статуса требует роли project_office; смешанное изменение требует всех соответствующих прав.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Исправить и проверить экспорт клиентов\",\n  \"status_id\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Conflict",
+          "code": 409,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"conflict\",\n    \"message\": \"Операция нарушает бизнес-правило\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "b4994610-14c8-4f9d-b17f-c160016cb41b",
+          "name": "415 Ожидается application/json",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks/{{taskId}}",
+            "description": "Руководитель проекта редактирует свою задачу; project_office меняет status_id. new -> in_progress/cancelled; in_progress -> done/cancelled; тот же статус допустим без нового уведомления. Конечную задачу изменять нельзя (409). Проверки ссылок, проекта, дедлайна и уникальности как в POST выполняются для итогового состояния; пустой PATCH — 422. При выборе other проверяется итоговое other_project_name. Смена статуса требует роли project_office; смешанное изменение требует всех соответствующих прав.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Исправить и проверить экспорт клиентов\",\n  \"status_id\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unsupported Media Type",
+          "code": 415,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"unsupported_media_type\",\n    \"message\": \"Неверный Content-Type\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "8eb8787a-b6c8-40f9-86ea-3652f567cc82",
+          "name": "422 Ошибка валидации",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks/{{taskId}}",
+            "description": "Руководитель проекта редактирует свою задачу; project_office меняет status_id. new -> in_progress/cancelled; in_progress -> done/cancelled; тот же статус допустим без нового уведомления. Конечную задачу изменять нельзя (409). Проверки ссылок, проекта, дедлайна и уникальности как в POST выполняются для итогового состояния; пустой PATCH — 422. При выборе other проверяется итоговое other_project_name. Смена статуса требует роли project_office; смешанное изменение требует всех соответствующих прав.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Исправить и проверить экспорт клиентов\",\n  \"status_id\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unprocessable Entity",
+          "code": 422,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"validation_error\",\n    \"message\": \"Название обязательно и не должно быть пустым\",\n    \"details\": [\n      {\n        \"field\": \"title\",\n        \"message\": \"Название обязательно и не должно быть пустым\"\n      }\n    ]\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "PUT /tasks/{taskId} — Полная замена полей задачи",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/tasks/{{taskId}}",
+        "description": "Совместимость с ЛР2. project_manager заменяет свою незакрытую задачу; initiator_id неизменен. Все обязательные поля TaskCreate передаются, пропущенные необязательные становятся null. Статус и время создания сохраняются. Правила POST применяются к итоговому состоянию; менять инициатора запрещено (422).",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"project_id\": 1,\n  \"initiator_id\": 1,\n  \"title\": \"Исправить экспорт клиентов в Excel\",\n  \"priority_id\": 4,\n  \"description\": \"При выгрузке более 1000 записей файл формируется пустым\",\n  \"deadline\": null\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [
+        {
+          "id": "f8c8c3bd-96cf-4387-af4a-7c47a8907f2a",
+          "name": "200 Успешный ответ",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks/{{taskId}}",
+            "description": "Совместимость с ЛР2. project_manager заменяет свою незакрытую задачу; initiator_id неизменен. Все обязательные поля TaskCreate передаются, пропущенные необязательные становятся null. Статус и время создания сохраняются. Правила POST применяются к итоговому состоянию; менять инициатора запрещено (422).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"project_id\": 1,\n  \"initiator_id\": 1,\n  \"title\": \"Исправить экспорт клиентов в Excel\",\n  \"priority_id\": 4,\n  \"description\": \"При выгрузке более 1000 записей файл формируется пустым\",\n  \"deadline\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 1,\n  \"project\": {\n    \"id\": 1,\n    \"code\": \"crm\",\n    \"name\": \"CRM\",\n    \"description\": null,\n    \"status\": {\n      \"id\": 5,\n      \"code\": \"active\",\n      \"name\": \"Активный\",\n      \"entity_type\": \"project\"\n    }\n  },\n  \"other_project_name\": null,\n  \"initiator\": {\n    \"id\": 1,\n    \"code\": \"emp001\",\n    \"name\": \"Лузянин З. С.\",\n    \"email\": \"luzyanin@example.com\",\n    \"role\": {\n      \"id\": 1,\n      \"code\": \"project_manager\",\n      \"name\": \"Руководитель проекта\"\n    }\n  },\n  \"title\": \"Исправить экспорт клиентов в Excel\",\n  \"description\": \"При выгрузке более 1000 записей файл формируется пустым\",\n  \"priority\": {\n    \"id\": 4,\n    \"code\": \"low\",\n    \"name\": \"Низкий\",\n    \"term\": \"Когда будет время\"\n  },\n  \"deadline\": null,\n  \"status\": {\n    \"id\": 1,\n    \"code\": \"new\",\n    \"name\": \"Новая\",\n    \"entity_type\": \"task\"\n  },\n  \"created_at\": \"2026-12-02T10:00:00Z\",\n  \"updated_at\": \"2026-12-02T10:00:00Z\"\n}"
+        },
+        {
+          "id": "70bf87d0-4512-43fe-997c-bc03c3c58507",
+          "name": "400 Некорректный запрос",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks/{{taskId}}",
+            "description": "Совместимость с ЛР2. project_manager заменяет свою незакрытую задачу; initiator_id неизменен. Все обязательные поля TaskCreate передаются, пропущенные необязательные становятся null. Статус и время создания сохраняются. Правила POST применяются к итоговому состоянию; менять инициатора запрещено (422).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"project_id\": 1,\n  \"initiator_id\": 1,\n  \"title\": \"Исправить экспорт клиентов в Excel\",\n  \"priority_id\": 4,\n  \"description\": \"При выгрузке более 1000 записей файл формируется пустым\",\n  \"deadline\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"bad_request\",\n    \"message\": \"Некорректные параметры или JSON\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "51f0f877-5702-4b73-99fc-ab2c1886027b",
+          "name": "401 Требуется Bearer Token",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks/{{taskId}}",
+            "description": "Совместимость с ЛР2. project_manager заменяет свою незакрытую задачу; initiator_id неизменен. Все обязательные поля TaskCreate передаются, пропущенные необязательные становятся null. Статус и время создания сохраняются. Правила POST применяются к итоговому состоянию; менять инициатора запрещено (422).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"project_id\": 1,\n  \"initiator_id\": 1,\n  \"title\": \"Исправить экспорт клиентов в Excel\",\n  \"priority_id\": 4,\n  \"description\": \"При выгрузке более 1000 записей файл формируется пустым\",\n  \"deadline\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"Bearer Token отсутствует или недействителен\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "0f90b1e3-3661-42e4-ba82-6afbee528bad",
+          "name": "403 Недостаточно прав",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks/{{taskId}}",
+            "description": "Совместимость с ЛР2. project_manager заменяет свою незакрытую задачу; initiator_id неизменен. Все обязательные поля TaskCreate передаются, пропущенные необязательные становятся null. Статус и время создания сохраняются. Правила POST применяются к итоговому состоянию; менять инициатора запрещено (422).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"project_id\": 1,\n  \"initiator_id\": 1,\n  \"title\": \"Исправить экспорт клиентов в Excel\",\n  \"priority_id\": 4,\n  \"description\": \"При выгрузке более 1000 записей файл формируется пустым\",\n  \"deadline\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Forbidden",
+          "code": 403,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"forbidden\",\n    \"message\": \"Недостаточно прав\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "c04bbd99-6aa7-46e7-838e-57ab440e162b",
+          "name": "404 Ресурс не найден",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks/{{taskId}}",
+            "description": "Совместимость с ЛР2. project_manager заменяет свою незакрытую задачу; initiator_id неизменен. Все обязательные поля TaskCreate передаются, пропущенные необязательные становятся null. Статус и время создания сохраняются. Правила POST применяются к итоговому состоянию; менять инициатора запрещено (422).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"project_id\": 1,\n  \"initiator_id\": 1,\n  \"title\": \"Исправить экспорт клиентов в Excel\",\n  \"priority_id\": 4,\n  \"description\": \"При выгрузке более 1000 записей файл формируется пустым\",\n  \"deadline\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"not_found\",\n    \"message\": \"Ресурс не найден\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "a5bb453c-abf3-4587-9306-230f4615f736",
+          "name": "409 Конфликт бизнес-правил",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks/{{taskId}}",
+            "description": "Совместимость с ЛР2. project_manager заменяет свою незакрытую задачу; initiator_id неизменен. Все обязательные поля TaskCreate передаются, пропущенные необязательные становятся null. Статус и время создания сохраняются. Правила POST применяются к итоговому состоянию; менять инициатора запрещено (422).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"project_id\": 1,\n  \"initiator_id\": 1,\n  \"title\": \"Исправить экспорт клиентов в Excel\",\n  \"priority_id\": 4,\n  \"description\": \"При выгрузке более 1000 записей файл формируется пустым\",\n  \"deadline\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Conflict",
+          "code": 409,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"conflict\",\n    \"message\": \"Операция нарушает бизнес-правило\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "20685e81-495a-429a-aacf-82d784279787",
+          "name": "415 Ожидается application/json",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks/{{taskId}}",
+            "description": "Совместимость с ЛР2. project_manager заменяет свою незакрытую задачу; initiator_id неизменен. Все обязательные поля TaskCreate передаются, пропущенные необязательные становятся null. Статус и время создания сохраняются. Правила POST применяются к итоговому состоянию; менять инициатора запрещено (422).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"project_id\": 1,\n  \"initiator_id\": 1,\n  \"title\": \"Исправить экспорт клиентов в Excel\",\n  \"priority_id\": 4,\n  \"description\": \"При выгрузке более 1000 записей файл формируется пустым\",\n  \"deadline\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unsupported Media Type",
+          "code": 415,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"unsupported_media_type\",\n    \"message\": \"Неверный Content-Type\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "02d3d65c-7e01-411e-9b05-d03b46865280",
+          "name": "422 Ошибка валидации",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks/{{taskId}}",
+            "description": "Совместимость с ЛР2. project_manager заменяет свою незакрытую задачу; initiator_id неизменен. Все обязательные поля TaskCreate передаются, пропущенные необязательные становятся null. Статус и время создания сохраняются. Правила POST применяются к итоговому состоянию; менять инициатора запрещено (422).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"project_id\": 1,\n  \"initiator_id\": 1,\n  \"title\": \"Исправить экспорт клиентов в Excel\",\n  \"priority_id\": 4,\n  \"description\": \"При выгрузке более 1000 записей файл формируется пустым\",\n  \"deadline\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unprocessable Entity",
+          "code": 422,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"validation_error\",\n    \"message\": \"Название обязательно и не должно быть пустым\",\n    \"details\": [\n      {\n        \"field\": \"title\",\n        \"message\": \"Название обязательно и не должно быть пустым\"\n      }\n    ]\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "DELETE /tasks/{taskId} — Удаление задачи",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/tasks/{{taskId}}",
+        "description": "Совместимость с ЛР2. project_manager удаляет только свою новую задачу; в другом статусе 409. Уведомления удаляются каскадно. Повторное удаление — 404."
+      },
+      "response": [
+        {
+          "id": "ae8699f8-fc9e-4c14-955b-a40db547ee7d",
+          "name": "204 Задача удалена",
+          "originalRequest": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks/{{taskId}}",
+            "description": "Совместимость с ЛР2. project_manager удаляет только свою новую задачу; в другом статусе 409. Уведомления удаляются каскадно. Повторное удаление — 404."
+          },
+          "status": "No Content",
+          "code": 204,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "cookie": [],
+          "body": ""
+        },
+        {
+          "id": "4fdaab49-a1a8-4a82-b9a8-d93ff63befff",
+          "name": "400 Некорректный запрос",
+          "originalRequest": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks/{{taskId}}",
+            "description": "Совместимость с ЛР2. project_manager удаляет только свою новую задачу; в другом статусе 409. Уведомления удаляются каскадно. Повторное удаление — 404."
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"bad_request\",\n    \"message\": \"Некорректные параметры или JSON\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "d755faf5-b73f-4917-9712-8c601a408bbc",
+          "name": "401 Требуется Bearer Token",
+          "originalRequest": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks/{{taskId}}",
+            "description": "Совместимость с ЛР2. project_manager удаляет только свою новую задачу; в другом статусе 409. Уведомления удаляются каскадно. Повторное удаление — 404."
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"Bearer Token отсутствует или недействителен\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "30fdc4bf-f460-43ed-8a00-000a8d0a770a",
+          "name": "403 Недостаточно прав",
+          "originalRequest": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks/{{taskId}}",
+            "description": "Совместимость с ЛР2. project_manager удаляет только свою новую задачу; в другом статусе 409. Уведомления удаляются каскадно. Повторное удаление — 404."
+          },
+          "status": "Forbidden",
+          "code": 403,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"forbidden\",\n    \"message\": \"Недостаточно прав\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "93959a68-d58d-4805-a8f4-66d623bedf1a",
+          "name": "404 Ресурс не найден",
+          "originalRequest": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks/{{taskId}}",
+            "description": "Совместимость с ЛР2. project_manager удаляет только свою новую задачу; в другом статусе 409. Уведомления удаляются каскадно. Повторное удаление — 404."
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"not_found\",\n    \"message\": \"Ресурс не найден\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "599e5349-3d22-4b16-b578-0616e6800f7b",
+          "name": "409 Конфликт бизнес-правил",
+          "originalRequest": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks/{{taskId}}",
+            "description": "Совместимость с ЛР2. project_manager удаляет только свою новую задачу; в другом статусе 409. Уведомления удаляются каскадно. Повторное удаление — 404."
+          },
+          "status": "Conflict",
+          "code": 409,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"conflict\",\n    \"message\": \"Операция нарушает бизнес-правило\",\n    \"details\": []\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "PATCH /tasks/{taskId}/status — Изменение статуса задачи",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/tasks/{{taskId}}/status",
+        "description": "Совместимость с ЛР2. Роль project_office. Переходы new -> in_progress/cancelled; in_progress -> done/cancelled. Повтор текущего статуса не создаёт уведомления; остальные переходы — 409.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status_id\": 2\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [
+        {
+          "id": "9d3c2767-3115-47e7-b6d8-0b2fe4cc873b",
+          "name": "200 Успешный ответ",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks/{{taskId}}/status",
+            "description": "Совместимость с ЛР2. Роль project_office. Переходы new -> in_progress/cancelled; in_progress -> done/cancelled. Повтор текущего статуса не создаёт уведомления; остальные переходы — 409.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status_id\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 1,\n  \"project\": {\n    \"id\": 1,\n    \"code\": \"crm\",\n    \"name\": \"CRM\",\n    \"description\": null,\n    \"status\": {\n      \"id\": 5,\n      \"code\": \"active\",\n      \"name\": \"Активный\",\n      \"entity_type\": \"project\"\n    }\n  },\n  \"other_project_name\": null,\n  \"initiator\": {\n    \"id\": 1,\n    \"code\": \"emp001\",\n    \"name\": \"Лузянин З. С.\",\n    \"email\": \"luzyanin@example.com\",\n    \"role\": {\n      \"id\": 1,\n      \"code\": \"project_manager\",\n      \"name\": \"Руководитель проекта\"\n    }\n  },\n  \"title\": \"Исправить и проверить экспорт клиентов\",\n  \"description\": \"При выгрузке более 1000 записей файл формируется пустым\",\n  \"priority\": {\n    \"id\": 4,\n    \"code\": \"low\",\n    \"name\": \"Низкий\",\n    \"term\": \"Когда будет время\"\n  },\n  \"deadline\": null,\n  \"status\": {\n    \"id\": 2,\n    \"code\": \"in_progress\",\n    \"name\": \"В работе\",\n    \"entity_type\": \"task\"\n  },\n  \"created_at\": \"2026-12-02T10:00:00Z\",\n  \"updated_at\": \"2026-12-02T10:05:00Z\"\n}"
+        },
+        {
+          "id": "f20e89c3-e79a-406e-a49a-51ef91f05781",
+          "name": "400 Некорректный запрос",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks/{{taskId}}/status",
+            "description": "Совместимость с ЛР2. Роль project_office. Переходы new -> in_progress/cancelled; in_progress -> done/cancelled. Повтор текущего статуса не создаёт уведомления; остальные переходы — 409.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status_id\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"bad_request\",\n    \"message\": \"Некорректные параметры или JSON\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "07f71833-d6f7-4c05-89e4-04a2a4385933",
+          "name": "401 Требуется Bearer Token",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks/{{taskId}}/status",
+            "description": "Совместимость с ЛР2. Роль project_office. Переходы new -> in_progress/cancelled; in_progress -> done/cancelled. Повтор текущего статуса не создаёт уведомления; остальные переходы — 409.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status_id\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"Bearer Token отсутствует или недействителен\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "1ff772d7-5b0c-495b-96a0-ffd7883d4d80",
+          "name": "403 Недостаточно прав",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks/{{taskId}}/status",
+            "description": "Совместимость с ЛР2. Роль project_office. Переходы new -> in_progress/cancelled; in_progress -> done/cancelled. Повтор текущего статуса не создаёт уведомления; остальные переходы — 409.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status_id\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Forbidden",
+          "code": 403,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"forbidden\",\n    \"message\": \"Недостаточно прав\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "f0fb8f99-b99d-4a03-a8e2-ff2602ceb807",
+          "name": "404 Ресурс не найден",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks/{{taskId}}/status",
+            "description": "Совместимость с ЛР2. Роль project_office. Переходы new -> in_progress/cancelled; in_progress -> done/cancelled. Повтор текущего статуса не создаёт уведомления; остальные переходы — 409.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status_id\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"not_found\",\n    \"message\": \"Ресурс не найден\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "4ef6913d-75ec-47ad-899a-ee3733861965",
+          "name": "409 Конфликт бизнес-правил",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks/{{taskId}}/status",
+            "description": "Совместимость с ЛР2. Роль project_office. Переходы new -> in_progress/cancelled; in_progress -> done/cancelled. Повтор текущего статуса не создаёт уведомления; остальные переходы — 409.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status_id\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Conflict",
+          "code": 409,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"conflict\",\n    \"message\": \"Операция нарушает бизнес-правило\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "b809eb74-002f-4703-ad0a-626b8aa8254a",
+          "name": "415 Ожидается application/json",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks/{{taskId}}/status",
+            "description": "Совместимость с ЛР2. Роль project_office. Переходы new -> in_progress/cancelled; in_progress -> done/cancelled. Повтор текущего статуса не создаёт уведомления; остальные переходы — 409.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status_id\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unsupported Media Type",
+          "code": 415,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"unsupported_media_type\",\n    \"message\": \"Неверный Content-Type\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "2a42506b-6efd-478d-b50d-351743f12d97",
+          "name": "422 Ошибка валидации",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks/{{taskId}}/status",
+            "description": "Совместимость с ЛР2. Роль project_office. Переходы new -> in_progress/cancelled; in_progress -> done/cancelled. Повтор текущего статуса не создаёт уведомления; остальные переходы — 409.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status_id\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unprocessable Entity",
+          "code": 422,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"validation_error\",\n    \"message\": \"Название обязательно и не должно быть пустым\",\n    \"details\": [\n      {\n        \"field\": \"title\",\n        \"message\": \"Название обязательно и не должно быть пустым\"\n      }\n    ]\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "GET /tasks/{taskId}/notifications — Уведомления задачи",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/tasks/{{taskId}}/notifications",
+        "description": "Уведомления задачи"
+      },
+      "response": [
+        {
+          "id": "14980af5-2889-4c24-b40c-174d7abaed3e",
+          "name": "200 Успешный ответ",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks/{{taskId}}/notifications",
+            "description": "Уведомления задачи"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"items\": [\n    {\n      \"id\": 1,\n      \"task_id\": 1,\n      \"recipient\": {\n        \"id\": 2,\n        \"code\": \"emp002\",\n        \"name\": \"Сотрудник проектного офиса\",\n        \"email\": \"office@example.com\",\n        \"role\": {\n          \"id\": 2,\n          \"code\": \"project_office\",\n          \"name\": \"Сотрудник проектного офиса\"\n        }\n      },\n      \"event\": \"task_created\",\n      \"channel\": \"email\",\n      \"delivery_status\": \"pending\",\n      \"created_at\": \"2026-12-02T10:00:00Z\",\n      \"sent_at\": null\n    }\n  ],\n  \"total\": 1,\n  \"limit\": 20,\n  \"offset\": 0\n}"
+        },
+        {
+          "id": "8dcac09b-8e3d-4234-a9ed-40e18a7d22a6",
+          "name": "400 Некорректный запрос",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks/{{taskId}}/notifications",
+            "description": "Уведомления задачи"
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"bad_request\",\n    \"message\": \"Некорректные параметры или JSON\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "ccd66c2f-b7ee-4b92-b5c1-b61c60f04d0f",
+          "name": "401 Требуется Bearer Token",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks/{{taskId}}/notifications",
+            "description": "Уведомления задачи"
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"Bearer Token отсутствует или недействителен\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "b0e223ee-d995-407c-b152-c38cfe9faba8",
+          "name": "403 Недостаточно прав",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks/{{taskId}}/notifications",
+            "description": "Уведомления задачи"
+          },
+          "status": "Forbidden",
+          "code": 403,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"forbidden\",\n    \"message\": \"Недостаточно прав\",\n    \"details\": []\n  }\n}"
+        },
+        {
+          "id": "16ee2f9c-e213-41d0-91d1-978ccf708385",
+          "name": "404 Ресурс не найден",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tasks/{{taskId}}/notifications",
+            "description": "Уведомления задачи"
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": {\n    \"code\": \"not_found\",\n    \"message\": \"Ресурс не найден\",\n    \"details\": []\n  }\n}"
+        }
+      ]
+    }
+  ]
+}
